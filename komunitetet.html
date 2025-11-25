@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teknologjia për Komunitetet</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #eef2f7;
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            background: #2d6cdf;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+        }
+
+        .navbar .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+
+        .navbar .logo:hover {
+            opacity: 0.85;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 22px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #4f86ed, #2d6cdf);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 52px;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-top: 12px;
+            opacity: 0.95;
+            transition: transform 0.3s ease;
+        }
+
+        .hero p:hover {
+            transform: scale(1.05);
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 36px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* CARDS */
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 280px;
+            margin: 18px;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 14px 28px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 24px;
+            color: #2d6cdf;
+            font-weight: bold;
+        }
+
+        .card p {
+            font-size: 18px;
+            opacity: 0.9;
+            transition: transform 0.3s ease;
+        }
+
+        .card p:hover {
+            transform: scale(1.05);
+        }
+
+        /* BUTTON */
+        .btn {
+            display: block;
+            width: 220px;
+            margin: 45px auto;
+            padding: 14px;
+            background: #2d6cdf;
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #4a90e2;
+            transform: translateY(-3px);
+        }
+
+        /* MORE INFO */
+        .more-text {
+            max-width: 900px;
+            margin: 30px auto;
+            font-size: 18px;
+            color: #444;
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+        }
+
+        .more-text.show {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+
+        .more-text h2 {
+            color: #2d6cdf;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 32px;
+        }
+
+        .more-text p, .more-text ul li {
+            margin-bottom: 18px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1e2a38;
+            color: #ecf0f1;
+            padding: 50px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        footer h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 10px 0;
+        }
+
+        .copy {
+            margin-top: 25px;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo">Teknologjia për Njerëzimin</a>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="mjeksia.html">Mjekësia</a></li>
+                <li><a href="edukimi.html">Edukimi</a></li>
+                <li><a href="komunitetet.html">Komunitetet</a></li>
+                <li><a href="komunikimi.html">Komunikimi</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>Teknologjia për Komunitetet</h1>
+        <p>Si teknologjia po përmirëson organizimin, bashkëpunimin dhe ndihmën humanitare në komunitete.</p>
+    </div>
+
+    <!-- SECTION TITLE -->
+    <h2 class="section-title">Fushat ku Teknologjia Ndihmon Komunitetet</h2>
+
+    <!-- CARDS -->
+    <div class="container">
+        <div class="card">
+            <h3>Organizimi</h3>
+            <p>Aplikacionet dhe platforma digjitale ndihmojnë komunitetet të planifikojnë aktivitete dhe evente.</p>
+        </div>
+
+        <div class="card">
+            <h3>Bashkëpunimi</h3>
+            <p>Rrjetet sociale dhe mjete teknologjike lehtësojnë bashkëpunimin mes individëve dhe organizatave.</p>
+        </div>
+
+        <div class="card">
+            <h3>Ndihma Humanitare</h3>
+            <p>Platforma për shpërndarje ndihmash, mbledhje fondesh dhe koordinim emergjencash ndihmojnë në raste krizash.</p>
+        </div>
+
+        <div class="card">
+            <h3>Komunikimi</h3>
+            <p>Teknologjia përmirëson komunikimin brenda komuniteteve dhe me komunitetet globale.</p>
+        </div>
+    </div>
+
+    <!-- MORE INFO BUTTON -->
+    <div class="btn" id="moreBtn">Mëso më shumë</div>
+
+    <!-- MORE INFO -->
+    <div class="more-text" id="moreInfo">
+        <h2>Si Teknologjia Ndihmon Komunitetet</h2>
+
+        <p><strong>Organizimi:</strong> Planifikimi i aktiviteteve dhe eventeve bëhet më i lehtë dhe efikas me aplikacione dhe platforma online.</p>
+
+        <p><strong>Bashkëpunimi:</strong> Ndarja e ideve dhe resurseve mes individëve dhe organizatave bëhet më e shpejtë dhe efektive.</p>
+
+        <p><strong>Ndihma Humanitare:</strong> Koordinimi i shpërndarjes së ndihmave dhe fondesh për emergjenca është më i saktë dhe i organizuar.</p>
+
+        <p><strong>Komunikimi:</strong> Teknologjia mundëson lidhje të shpejtë dhe të sigurta mes komuniteteve dhe organizatave të tjera.</p>
+
+        <ul>
+            <li>Platforma për koordinim aktivitetesh</li>
+            <li>Aplikacione për bashkëpunim dhe ndarjen e burimeve</li>
+            <li>Sisteme për menaxhim ndihmesh dhe fonde</li>
+            <li>Komunikim i shpejtë dhe i sigurt mes komuniteteve</li>
+        </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <h3>Teknologjia për Komunitetet</h3>
+
+            <p>Teknologjia po ndryshon mënyrën se si komunitetet organizohen, bashkëpunojnë dhe ndihmojnë njëri-tjetrin.</p>
+
+            <p>Përdorimi i platformave digjitale dhe aplikacioneve inovative po lehtëson jetën dhe punën e komuniteteve globalisht.</p>
+
+            <p>Kjo faqe tregon ndikimin pozitiv të teknologjisë në zhvillimin dhe mirëqenien e komuniteteve.</p>
+
+            <p class="copy">&copy; 2025 — Faqe e krijuar me HTML, CSS dhe JavaScript</p>
+        </div>
+    </footer>
+
+    <script>
+        const moreBtn = document.getElementById("moreBtn");
+        const moreInfo = document.getElementById("moreInfo");
+
+        moreBtn.onclick = function() {
+            moreInfo.classList.toggle("show");
+            moreBtn.innerText = moreInfo.classList.contains("show") ? "Mbylle" : "Mëso më shumë";
+        }
+    </script>
+
+</body>
+</html>

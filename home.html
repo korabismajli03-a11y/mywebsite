@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teknologjia për Njerëzimin</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #eef2f7;
+            font-family: Arial, sans-serif;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            background: #2d6cdf;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+        }
+
+        .navbar .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 22px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(to right, #4f86ed, #2d6cdf);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 54px;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-top: 12px;
+            opacity: 0.95;
+        }
+
+        /* TITLE */
+        .section-title {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 36px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* CARDS */
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 270px;
+            margin: 18px;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #2d6cdf;
+        }
+
+        /* BUTTON */
+        .btn {
+            display: block;
+            width: 220px;
+            margin: 45px auto;
+            padding: 14px;
+            background: #2d6cdf;
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 19px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #1b4fb4;
+            transform: scale(1.05);
+        }
+
+        /* MORE INFO */
+        .more-text {
+            max-width: 900px;
+            margin: 30px auto;
+            font-size: 19px;
+            color: #444;
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+            display: none;
+            background: white;
+            padding: 20px 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+        }
+
+        .more-text.show {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+
+        .more-text h2 {
+            color: #2d6cdf;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1e2a38;
+            color: #ecf0f1;
+            padding: 50px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        footer h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 10px 0;
+        }
+
+        .copy {
+            margin-top: 25px;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo">Teknologjia për Njerëzimin</a>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="mjeksia.html">Mjekësia</a></li>
+                <li><a href="edukimi.html">Edukimi</a></li>
+                <li><a href="komunitetet.html">Komunitetet</a></li>
+                <li><a href="komunikimi.html">Komunikimi</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>Teknologjia për Njerëzimin</h1>
+        <p>Si e përmirëson teknologjia jetën e njerëzve dhe komuniteteve çdo ditë.</p>
+    </div>
+
+    <!-- SECTIONS -->
+    <h2 class="section-title">Fushat kryesore ku Teknologjia Ndihmon</h2>
+
+    <div class="container">
+        <div class="card">
+            <h3>Mjekësia</h3>
+            <p>Teknologjia modernizon diagnozat, mjekimin dhe pajisjet që shpëtojnë jetë.</p>
+        </div>
+
+        <div class="card">
+            <h3>Edukimi</h3>
+            <p>Mësimi online, platformat digjitale dhe akses më i madh në informacion.</p>
+        </div>
+
+        <div class="card">
+            <h3>Komunitetet</h3>
+            <p>Rrit bashkëpunimin, ndihmën humanitare dhe organizimin e aktiviteteve.</p>
+        </div>
+
+        <div class="card">
+            <h3>Komunikimi</h3>
+            <p>Lidh botën në mënyrë të menjëhershme, të sigurt dhe efikase.</p>
+        </div>
+    </div>
+
+    <!-- BUTTON -->
+    <div class="btn" id="moreBtn">Mëso më shumë</div>
+
+    <!-- MORE INFO -->
+    <div class="more-text" id="moreInfo">
+        <h2>Si Teknologjia Ndihmon Shoqërinë Moderne</h2>
+
+        <p><strong>Mjekësia:</strong> Pajisjet inteligjente, robotët kirurgjikalë dhe analizat e shpejta rrisin cilësinë e trajtimit.</p>
+
+        <p><strong>Edukimi:</strong> Kursët online, platformat interaktive dhe mësimi në distancë krijojnë më shumë mundësi.</p>
+
+        <p><strong>Komunitetet:</strong> Aplikacionet sociale ndihmojnë organizatat humanitare dhe bashkësitë lokale.</p>
+
+        <p><strong>Komunikimi:</strong> Lidhje globale, bashkëpunim profesional dhe komunikim më i sigurt.</p>
+
+        <p><strong>Mjedisi & Transporti:</strong> Teknologjitë e gjelbra përmirësojnë trafikun, energjinë dhe ruajtjen e natyrës.</p>
+
+        <ul>
+            <li>Robotë ndihmës në spitale</li>
+            <li>Platforma edukative për çdo moshë</li>
+            <li>Dronë për siguri dhe kërkim-shpëtim</li>
+            <li>Smart apps për organizim komunitar</li>
+        </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <h3>Teknologjia për Njerëzimin</h3>
+
+            <p>Teknologjia po ndihmon botën të zhvillohet me ritme të shpejta, duke përmirësuar jetën dhe mirëqenien e çdo individi.</p>
+
+            <p>Që nga mjekësia moderne deri te komunikimi global, teknologjia është bazë e shoqërisë së sotme.</p>
+
+            <p class="copy">&copy; 2025 — Faqe e krijuar me HTML, CSS dhe JavaScript</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script>
+        const moreBtn = document.getElementById("moreBtn");
+        const moreInfo = document.getElementById("moreInfo");
+
+        moreBtn.onclick = function() {
+            moreInfo.classList.toggle("show");
+            moreBtn.innerText = moreInfo.classList.contains("show") ? "Mbylle" : "Mëso më shumë";
+        }
+
+        /* Smooth zoom but professional */
+        const zoomElements = document.querySelectorAll("p, h1, h2, h3");
+
+        zoomElements.forEach(el => {
+            el.style.transition = "transform 0.25s ease";
+            el.addEventListener("mouseover", () => el.style.transform = "scale(1.05)");
+            el.addEventListener("mouseout", () => el.style.transform = "scale(1)");
+        });
+    </script>
+
+</body>
+</html>

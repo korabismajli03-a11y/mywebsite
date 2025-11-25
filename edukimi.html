@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teknologjia në Edukim</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #eef2f7;
+            font-family: Arial, sans-serif;
+            font-size: 20px;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            background: #2d6cdf;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+        }
+
+        .navbar .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+
+        .navbar .logo:hover {
+            opacity: 0.85;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 22px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #4f86ed, #2d6cdf);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 54px;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-top: 15px;
+            opacity: 0.95;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 36px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* CARDS */
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 280px;
+            margin: 18px;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 14px 28px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 24px;
+            color: #2d6cdf;
+            font-weight: bold;
+        }
+
+        .card p {
+            font-size: 19px;
+            opacity: 0.9;
+        }
+
+        /* BUTTON */
+        .btn {
+            display: block;
+            width: 240px;
+            margin: 45px auto;
+            padding: 16px;
+            background: #2d6cdf;
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #4a90e2;
+            transform: translateY(-3px);
+        }
+
+        /* MORE INFO */
+        .more-text {
+            max-width: 900px;
+            margin: 30px auto;
+            font-size: 20px;
+            color: #444;
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+        }
+
+        .more-text.show {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+
+        .more-text h2 {
+            color: #2d6cdf;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 32px;
+        }
+
+        .more-text p, .more-text ul li {
+            margin-bottom: 18px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1e2a38;
+            color: #ecf0f1;
+            padding: 50px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        footer h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin: 10px 0;
+        }
+
+        .copy {
+            margin-top: 25px;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo">Teknologjia për Njerëzimin</a>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="mjeksia.html">Mjekësia</a></li>
+                <li><a href="edukimi.html">Edukimi</a></li>
+                <li><a href="komunitetet.html">Komunitetet</a></li>
+                <li><a href="komunikimi.html">Komunikimi</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>Si Teknologjia Transformon Edukimin</h1>
+        <p>Ndihmon nxënësit dhe mësuesit të përmirësojnë mësimin përmes inovacionit dhe burimeve digjitale.</p>
+    </div>
+
+    <!-- SECTION TITLE -->
+    <h2 class="section-title">Fushat e Teknologjisë në Edukim</h2>
+
+    <!-- CARDS -->
+    <div class="container">
+        <div class="card">
+            <h3>Mësimi Online</h3>
+            <p>Nxënësit mund të ndjekin kurse virtuale dhe të kenë qasje në materiale pa kufizime.</p>
+        </div>
+
+        <div class="card">
+            <h3>Mjete Digjitale</h3>
+            <p>Aplikacionet dhe softuerët edukativë ndihmojnë në zhvillimin e aftësive praktike dhe teorike.</p>
+        </div>
+
+        <div class="card">
+            <h3>Edukimi Personalizuar</h3>
+            <p>Platforma e inteligjencës artificiale mund të analizojë nevojat dhe performancën e çdo nxënësi.</p>
+        </div>
+
+        <div class="card">
+            <h3>Bibliotekat Digitale</h3>
+            <p>Qasja në libra, artikuj dhe materiale edukative online ndihmon në zgjerimin e dijes për të gjithë.</p>
+        </div>
+    </div>
+
+    <!-- BUTTON -->
+    <div class="btn" id="moreBtn">Mëso më shumë</div>
+
+    <!-- MORE INFO -->
+    <div class="more-text" id="moreInfo">
+        <h2>Pse Teknologjia është e rëndësishme në Edukim</h2>
+
+        <p><strong>Mësimi Online:</strong> Nxënësit mund të ndjekin kurse nga çdo vend dhe të kenë qasje në materiale të shumta.</p>
+
+        <p><strong>Mjete Digjitale:</strong> Softuerët edukativë dhe aplikacionet interaktive ndihmojnë në zhvillimin e aftësive të nxënësve.</p>
+
+        <p><strong>Edukimi Personalizuar:</strong> Platforma edukative mund të analizojë performancën dhe të ofrojë mësim të përshtatur për çdo nxënës.</p>
+
+        <p><strong>Bibliotekat Digitale:</strong> Librat, artikujt dhe materialet online janë të aksesueshme për çdo moshë dhe nivel edukimi.</p>
+
+        <ul>
+            <li>Kurse virtuale dhe leksione online</li>
+            <li>Aplikacione për praktikë dhe testime</li>
+            <li>Softuer edukativ për zhvillimin e aftësive</li>
+            <li>Biblioteka dhe burime online të përditësuara</li>
+        </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <h3>Teknologjia në Edukim</h3>
+
+            <p>Teknologjia po ndryshon mënyrën e mësimit, duke ofruar mundësi më të mëdha dhe duke përmirësuar qasjen në edukim.</p>
+
+            <p>Kurse online, aplikacione interaktive dhe biblioteka digjitale po transformojnë edukimin në shekullin e 21-të.</p>
+
+            <p>Kjo faqe tregon sesi teknologjia ndihmon nxënësit dhe mësuesit në procesin e mësimit.</p>
+
+            <p class="copy">&copy; 2025 — Faqe e krijuar me HTML, CSS dhe JavaScript</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script>
+        const moreBtn = document.getElementById("moreBtn");
+        const moreInfo = document.getElementById("moreInfo");
+
+        moreBtn.onclick = function() {
+            moreInfo.classList.toggle("show");
+            moreBtn.innerText = moreInfo.classList.contains("show") ? "Mbylle" : "Mëso më shumë";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teknologjia në Mjekësi</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #f4f4f4;
+            font-family: Arial, sans-serif;
+            font-size: 20px;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            width: 100%;
+            background: #357ABD;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            animation: fadeDown 0.8s ease;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+        }
+
+        .navbar .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .navbar .logo:hover {
+            opacity: 0.8;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 28px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #dcecff;
+            transform: translateY(-2px);
+        }
+
+        /* Header / Hero */
+        .hero {
+            background: linear-gradient(135deg, #4a90e2, #357ABD);
+            color: white;
+            padding: 110px 25px;
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 56px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-top: 15px;
+            opacity: 0.9;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-top: 60px;
+            font-size: 40px;
+            font-weight: bold;
+            color: #333;
+            animation: fadeIn 1s ease;
+        }
+
+        /* Cards */
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 20px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        .card {
+            background: white;
+            width: 290px;
+            margin: 18px;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.1);
+            transition: 0.35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 14px 28px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 24px;
+            color: #357ABD;
+            font-weight: bold;
+        }
+
+        .card p {
+            font-size: 19px;
+            opacity: 0.9;
+        }
+
+        /* Button */
+        .btn {
+            display: block;
+            width: 260px;
+            margin: 45px auto;
+            padding: 16px;
+            background: #357ABD;
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 22px;
+            transition: 0.3s;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+
+        .btn:hover {
+            background: #4a90e2;
+            transform: translateY(-3px);
+        }
+
+        /* More Info */
+        .more-text {
+            max-width: 900px;
+            margin: 20px auto;
+            font-size: 22px;
+            color: #444;
+            text-align: left;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+            display: none;
+        }
+
+        .more-text.show {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+
+        .more-text h2 {
+            color: #357ABD;
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        .more-text p,
+        .more-text ul li {
+            margin-bottom: 20px;
+        }
+
+        .more-text p:hover {
+            transform: scale(1.03);
+            transition: 0.3s;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 60px 20px;
+            margin-top: 50px;
+            animation: fadeIn 1.4s ease;
+        }
+
+        footer h3 {
+            font-size: 30px;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 20px;
+            text-align: center;
+            max-width: 900px;
+            margin: 12px auto;
+            opacity: 0.9;
+        }
+
+        .copy {
+            text-align: center;
+            margin-top: 25px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo">Teknologjia për Njerëzimin</a>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="mjeksia.html">Mjekësia</a></li>
+                <li><a href="edukimi.html">Edukimi</a></li>
+                <li><a href="komunitetet.html">Komunitetet</a></li>
+                <li><a href="komunikimi.html">Komunikimi</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="hero">
+        <h1>Teknologjia në Mjekësi</h1>
+        <p>Si teknologjia po transformon diagnozën, trajtimin dhe kujdesin shëndetësor.</p>
+    </div>
+
+    <!-- SECTION -->
+    <h2 class="section-title">Fushat e Teknologjisë Mjekësore</h2>
+
+    <div class="container">
+        <div class="card">
+            <h3>Diagnostika</h3>
+            <p>Imaging modern, AI dhe analiza laboratorike e shpejtë ndihmojnë në diagnoza më të sakta.</p>
+        </div>
+
+        <div class="card">
+            <h3>Trajtimet</h3>
+            <p>Robotët kirurgjik, terapitë digjitale dhe pajisjet e monitorimit përmirësojnë trajtimin.</p>
+        </div>
+
+        <div class="card">
+            <h3>Robotët Mjekësorë</h3>
+            <p>Robotët ndihmojnë kirurgët dhe personelin mjekësor në operacione të sakta dhe të sigurta.</p>
+        </div>
+
+        <div class="card">
+            <h3>Aplikacionet Shëndetësore</h3>
+            <p>Aplikacionet ndihmojnë pacientët të monitorojnë shëndetin dhe të kenë qasje në informacione mjekësore.</p>
+        </div>
+    </div>
+
+    <!-- More Button -->
+    <div class="btn" id="moreBtn">Mëso më shumë</div>
+
+    <!-- More Text -->
+    <div class="more-text" id="moreInfo">
+        <h2>Si Teknologjia Ndihmon në Mjekësi</h2>
+
+        <p><strong>Diagnostika:</strong> Pajisjet e imaging-ut dhe AI ndihmojnë në diagnoza më të sakta dhe më të shpejta.</p>
+
+        <p><strong>Trajtimet:</strong> Robotët kirurgjik dhe monitorimi digjital i pacientëve përmirësojnë trajtimin.</p>
+
+        <p><strong>Robotët Mjekësorë:</strong> Zvogëlojnë gabimet, rrisin saktësinë dhe ndihmojnë kirurgët në operacione komplekse.</p>
+
+        <p><strong>Aplikacionet Shëndetësore:</strong> Lejojnë pacientët të monitorojnë shëndetin dhe marrin kujdes nga distanca.</p>
+
+        <ul>
+            <li>Monitorim i pacientëve kronikë</li>
+            <li>Robotë për operacione minimale invazive</li>
+            <li>Aplikacione për kujdes shëndetësor personal</li>
+            <li>Analiza të shpejta laboratorike</li>
+        </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>Teknologjia në Mjekësi</h3>
+        <p>Teknologjia po transformon mënyrën si diagnostikojmë, trajtojmë dhe kujdesemi për pacientët.</p>
+        <p>Që nga robotët kirurgjikë deri tek monitorimi digjital, ajo përmirëson cilësinë e jetës.</p>
+        <p class="copy">&copy; 2025 — Faqe e krijuar me HTML, CSS dhe JavaScript</p>
+    </footer>
+
+    <script>
+        const moreBtn = document.getElementById("moreBtn");
+        const moreInfo = document.getElementById("moreInfo");
+
+        moreBtn.onclick = function() {
+            moreInfo.classList.toggle("show");
+            if (moreInfo.classList.contains("show")) {
+                moreBtn.innerText = "Mbylle";
+            } else {
+                moreBtn.innerText = "Mëso më shumë";
+            }
+        }
+    </script>
+
+</body>
+</html>
